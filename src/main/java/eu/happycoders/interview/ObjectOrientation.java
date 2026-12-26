@@ -147,7 +147,7 @@ public class ObjectOrientation {
   }
 
   static class Account {
-    private int balance = 100;
+    private final int balance = 100;
   }
 
   private static void reflection() {
