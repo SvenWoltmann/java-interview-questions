@@ -12,6 +12,44 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spotless.version>3.12.0</spotless.version>
     <google-java-format.version>1.36.1</google-java-format.version>
+
+    <!-- SonarQube Cloud setup -->
+    <sonar.projectKey>SvenWoltmann_java-interview-questions</sonar.projectKey>
+    <sonar.organization>svenwoltmann</sonar.organization>
+    <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+    <!-- The classes are the runnable listings of the article; there is nothing to unit-test in
+         them. -->
+    <sonar.coverage.exclusions>**/*.java</sonar.coverage.exclusions>
+
+    <!-- Several examples show on purpose what a rule warns about. -->
+    <sonar.issue.ignore.multicriteria>e1,e2,e3,e4,e5,e6,e7,e8,e9</sonar.issue.ignore.multicriteria>
+    <!-- PinningDemo also has to run on Java 21, which has no IO.println(). -->
+    <sonar.issue.ignore.multicriteria.e1.ruleKey>java:S106</sonar.issue.ignore.multicriteria.e1.ruleKey>
+    <sonar.issue.ignore.multicriteria.e1.resourceKey>**/PinningDemo.java</sonar.issue.ignore.multicriteria.e1.resourceKey>
+    <!-- Each listing repeats its literals so that every line reads on its own in the article. -->
+    <sonar.issue.ignore.multicriteria.e2.ruleKey>java:S1192</sonar.issue.ignore.multicriteria.e2.ruleKey>
+    <sonar.issue.ignore.multicriteria.e2.resourceKey>**/*.java</sonar.issue.ignore.multicriteria.e2.resourceKey>
+    <!-- Comparing strings and Integer objects with == is the subject of questions 3, 4 and 6. -->
+    <sonar.issue.ignore.multicriteria.e3.ruleKey>java:S4973</sonar.issue.ignore.multicriteria.e3.ruleKey>
+    <sonar.issue.ignore.multicriteria.e3.resourceKey>**/Basics.java</sonar.issue.ignore.multicriteria.e3.resourceKey>
+    <!-- new String("Java") creates a second object on purpose, next to the one in the string pool. -->
+    <sonar.issue.ignore.multicriteria.e4.ruleKey>java:S2129</sonar.issue.ignore.multicriteria.e4.ruleKey>
+    <sonar.issue.ignore.multicriteria.e4.resourceKey>**/Basics.java</sonar.issue.ignore.multicriteria.e4.resourceKey>
+    <!-- replace() assigns to its parameter to show that the caller does not notice it. -->
+    <sonar.issue.ignore.multicriteria.e5.ruleKey>java:S1226</sonar.issue.ignore.multicriteria.e5.ruleKey>
+    <sonar.issue.ignore.multicriteria.e5.resourceKey>**/Basics.java</sonar.issue.ignore.multicriteria.e5.resourceKey>
+    <!-- Question 20 asks what a return in the finally block does. -->
+    <sonar.issue.ignore.multicriteria.e6.ruleKey>java:S1143</sonar.issue.ignore.multicriteria.e6.ruleKey>
+    <sonar.issue.ignore.multicriteria.e6.resourceKey>**/GenericsAndExceptions.java</sonar.issue.ignore.multicriteria.e6.resourceKey>
+    <!-- Question 39 compares run() with start(). -->
+    <sonar.issue.ignore.multicriteria.e7.ruleKey>java:S1217</sonar.issue.ignore.multicriteria.e7.ruleKey>
+    <sonar.issue.ignore.multicriteria.e7.resourceKey>**/ConcurrencyBasics.java</sonar.issue.ignore.multicriteria.e7.resourceKey>
+    <!-- Question 33 uses a stream twice to show the IllegalStateException. -->
+    <sonar.issue.ignore.multicriteria.e8.ruleKey>java:S3959</sonar.issue.ignore.multicriteria.e8.ruleKey>
+    <sonar.issue.ignore.multicriteria.e8.resourceKey>**/Streams.java</sonar.issue.ignore.multicriteria.e8.resourceKey>
+    <!-- Question 59 shows the cast after instanceof next to the pattern that replaces it. -->
+    <sonar.issue.ignore.multicriteria.e9.ruleKey>java:S6201</sonar.issue.ignore.multicriteria.e9.ruleKey>
+    <sonar.issue.ignore.multicriteria.e9.resourceKey>**/ModernJava.java</sonar.issue.ignore.multicriteria.e9.resourceKey>
   </properties>
 
   <build>

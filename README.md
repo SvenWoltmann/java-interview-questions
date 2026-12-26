@@ -1,5 +1,10 @@
 # Java Interview Questions
 
+[![Build](https://github.com/SvenWoltmann/java-interview-questions/actions/workflows/build.yml/badge.svg)](https://github.com/SvenWoltmann/java-interview-questions/actions/workflows/build.yml)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=SvenWoltmann_java-interview-questions&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=SvenWoltmann_java-interview-questions)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=SvenWoltmann_java-interview-questions&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=SvenWoltmann_java-interview-questions)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=SvenWoltmann_java-interview-questions&metric=security_rating)](https://sonarcloud.io/dashboard?id=SvenWoltmann_java-interview-questions)
+
 The examples from the article [Java Interview Questions: Welche Antworten veraltet sind](https://www.happycoders.eu/de/java/java-interview-questions/) on HappyCoders.eu.
 
 There is one class per topic. Each has a `main()` method that prints the outputs shown in the article:
