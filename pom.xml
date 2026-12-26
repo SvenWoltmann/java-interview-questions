@@ -22,7 +22,7 @@
     <sonar.coverage.exclusions>**/*.java</sonar.coverage.exclusions>
 
     <!-- Several examples show on purpose what a rule warns about. -->
-    <sonar.issue.ignore.multicriteria>e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20,e21,e22,e23</sonar.issue.ignore.multicriteria>
+    <sonar.issue.ignore.multicriteria>e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20,e21,e22,e23,e24</sonar.issue.ignore.multicriteria>
     <!-- The examples print their results; IO.println() is the program's output, not logging. -->
     <sonar.issue.ignore.multicriteria.e1.ruleKey>java:S106</sonar.issue.ignore.multicriteria.e1.ruleKey>
     <sonar.issue.ignore.multicriteria.e1.resourceKey>**/*.java</sonar.issue.ignore.multicriteria.e1.resourceKey>
@@ -92,6 +92,9 @@
     <!-- The field balance is only read through reflection. -->
     <sonar.issue.ignore.multicriteria.e23.ruleKey>java:S1068</sonar.issue.ignore.multicriteria.e23.ruleKey>
     <sonar.issue.ignore.multicriteria.e23.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e23.resourceKey>
+    <!-- The reflection example reads the field of an object, so balance must not be static. -->
+    <sonar.issue.ignore.multicriteria.e24.ruleKey>java:S1170</sonar.issue.ignore.multicriteria.e24.ruleKey>
+    <sonar.issue.ignore.multicriteria.e24.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e24.resourceKey>
   </properties>
 
   <build>
