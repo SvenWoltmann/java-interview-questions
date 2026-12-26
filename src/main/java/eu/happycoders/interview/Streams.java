@@ -55,12 +55,12 @@ public class Streams {
     IO.println(Stream.of("to", null).toList());
     try {
       Stream.of("to", null).collect(Collectors.toUnmodifiableList());
-    } catch (NullPointerException e) {
+    } catch (NullPointerException _) {
       IO.println("NullPointerException");
     }
     try {
       Stream.of("to").toList().add("be");
-    } catch (UnsupportedOperationException e) {
+    } catch (UnsupportedOperationException _) {
       IO.println("UnsupportedOperationException");
     }
   }
