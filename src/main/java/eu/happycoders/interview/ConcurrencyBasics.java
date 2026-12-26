@@ -7,7 +7,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Questions 39 to 48: concurrency. */
+/** Concurrency. */
 public class ConcurrencyBasics {
 
   static void main() throws InterruptedException {
@@ -20,7 +20,7 @@ public class ConcurrencyBasics {
   }
 
   private static void startAndRun() throws InterruptedException {
-    IO.println("--- Question 39: start() and run()");
+    IO.println("--- start() and run()");
     Runnable task = () -> IO.println(Thread.currentThread().getName());
     Thread thread = new Thread(task, "worker");
     thread.run();
@@ -34,7 +34,7 @@ public class ConcurrencyBasics {
   }
 
   private static void raceCondition() throws InterruptedException {
-    IO.println("--- Question 40: race condition");
+    IO.println("--- race condition");
     Counter counter = new Counter();
     Runnable task =
         () -> {
@@ -68,14 +68,14 @@ public class ConcurrencyBasics {
   }
 
   private static void waitLoop() throws InterruptedException {
-    IO.println("--- Question 44: wait() in a loop");
+    IO.println("--- wait() in a loop");
     Mailbox mailbox = new Mailbox();
     Thread.ofVirtual().start(() -> mailbox.put("Hello"));
     IO.println(mailbox.take());
   }
 
   private static void completableFuture() {
-    IO.println("--- Question 46: CompletableFuture");
+    IO.println("--- CompletableFuture");
     CompletableFuture<Integer> price = CompletableFuture.supplyAsync(() -> 40);
     CompletableFuture<Integer> shipping = CompletableFuture.supplyAsync(() -> 5);
 
@@ -86,7 +86,7 @@ public class ConcurrencyBasics {
   }
 
   private static void virtualThreads() {
-    IO.println("--- Question 47: virtual threads");
+    IO.println("--- virtual threads");
     long start = System.nanoTime();
     try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
       for (int i = 0; i < 10_000; i++) {
@@ -103,7 +103,7 @@ public class ConcurrencyBasics {
   private static final ScopedValue<String> USER = ScopedValue.newInstance();
 
   private static void scopedValue() {
-    IO.println("--- Question 48: scoped value");
+    IO.println("--- scoped value");
     ScopedValue.where(USER, "Ada").run(() -> IO.println(USER.get()));
     IO.println(USER.isBound());
   }

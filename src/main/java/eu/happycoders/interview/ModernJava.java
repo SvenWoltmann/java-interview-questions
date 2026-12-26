@@ -1,6 +1,6 @@
 package eu.happycoders.interview;
 
-/** Questions 56 to 60: modern Java. */
+/** Modern Java. */
 public class ModernJava {
 
   sealed interface Payment permits Card, Invoice, Cash {}
@@ -21,7 +21,7 @@ public class ModernJava {
   }
 
   static void main() {
-    IO.println("--- Question 59: pattern matching");
+    IO.println("--- pattern matching");
     IO.println(describe(new Card("1234")));
     IO.println(describe(new Invoice("Ada", 60)));
     IO.println(describe(new Invoice("Grace", 14)));

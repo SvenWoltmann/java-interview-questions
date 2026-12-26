@@ -29,7 +29,7 @@
     <!-- Each listing repeats its literals so that every line reads on its own in the article. -->
     <sonar.issue.ignore.multicriteria.e2.ruleKey>java:S1192</sonar.issue.ignore.multicriteria.e2.ruleKey>
     <sonar.issue.ignore.multicriteria.e2.resourceKey>**/*.java</sonar.issue.ignore.multicriteria.e2.resourceKey>
-    <!-- Comparing strings and Integer objects with == is the subject of questions 3, 4 and 6. -->
+    <!-- Comparing strings and Integer objects with == is the subject of the questions. -->
     <sonar.issue.ignore.multicriteria.e3.ruleKey>java:S4973</sonar.issue.ignore.multicriteria.e3.ruleKey>
     <sonar.issue.ignore.multicriteria.e3.resourceKey>**/Basics.java</sonar.issue.ignore.multicriteria.e3.resourceKey>
     <!-- new String("Java") creates a second object on purpose, next to the one in the string pool. -->
@@ -38,31 +38,31 @@
     <!-- replace() assigns to its parameter to show that the caller does not notice it. -->
     <sonar.issue.ignore.multicriteria.e5.ruleKey>java:S1226</sonar.issue.ignore.multicriteria.e5.ruleKey>
     <sonar.issue.ignore.multicriteria.e5.resourceKey>**/Basics.java</sonar.issue.ignore.multicriteria.e5.resourceKey>
-    <!-- Question 20 asks what a return in the finally block does. -->
+    <!-- The example shows what a return in the finally block does. -->
     <sonar.issue.ignore.multicriteria.e6.ruleKey>java:S1143</sonar.issue.ignore.multicriteria.e6.ruleKey>
     <sonar.issue.ignore.multicriteria.e6.resourceKey>**/GenericsAndExceptions.java</sonar.issue.ignore.multicriteria.e6.resourceKey>
-    <!-- Question 39 compares run() with start(). -->
+    <!-- The example compares run() with start(). -->
     <sonar.issue.ignore.multicriteria.e7.ruleKey>java:S1217</sonar.issue.ignore.multicriteria.e7.ruleKey>
     <sonar.issue.ignore.multicriteria.e7.resourceKey>**/ConcurrencyBasics.java</sonar.issue.ignore.multicriteria.e7.resourceKey>
-    <!-- Question 33 uses a stream twice to show the IllegalStateException. -->
+    <!-- The example uses a stream twice to show the IllegalStateException. -->
     <sonar.issue.ignore.multicriteria.e8.ruleKey>java:S3959</sonar.issue.ignore.multicriteria.e8.ruleKey>
     <sonar.issue.ignore.multicriteria.e8.resourceKey>**/Streams.java</sonar.issue.ignore.multicriteria.e8.resourceKey>
-    <!-- Question 59 shows the cast after instanceof next to the pattern that replaces it. -->
+    <!-- The example shows the cast after instanceof next to the pattern that replaces it. -->
     <sonar.issue.ignore.multicriteria.e9.ruleKey>java:S6201</sonar.issue.ignore.multicriteria.e9.ruleKey>
     <sonar.issue.ignore.multicriteria.e9.resourceKey>**/ModernJava.java</sonar.issue.ignore.multicriteria.e9.resourceKey>
-    <!-- The assignment to the parameter in replace() has no effect – that is the point of question 2. -->
+    <!-- The assignment to the parameter in replace() has no effect – that is the point. -->
     <sonar.issue.ignore.multicriteria.e10.ruleKey>java:S1854</sonar.issue.ignore.multicriteria.e10.ruleKey>
     <sonar.issue.ignore.multicriteria.e10.resourceKey>**/Basics.java</sonar.issue.ignore.multicriteria.e10.resourceKey>
-    <!-- Question 27 shows the overflow of a comparator that subtracts. -->
+    <!-- The example shows the overflow of a comparator that subtracts. -->
     <sonar.issue.ignore.multicriteria.e11.ruleKey>java:S9354</sonar.issue.ignore.multicriteria.e11.ruleKey>
     <sonar.issue.ignore.multicriteria.e11.resourceKey>**/CollectionQuestions.java</sonar.issue.ignore.multicriteria.e11.resourceKey>
-    <!-- Question 17 compares the runtime classes of two lists. -->
+    <!-- The example compares the runtime classes of two lists. -->
     <sonar.issue.ignore.multicriteria.e12.ruleKey>java:S2133</sonar.issue.ignore.multicriteria.e12.ruleKey>
     <sonar.issue.ignore.multicriteria.e12.resourceKey>**/GenericsAndExceptions.java</sonar.issue.ignore.multicriteria.e12.resourceKey>
     <!-- The overloads of print() only show which one the compiler selects. -->
     <sonar.issue.ignore.multicriteria.e13.ruleKey>java:S1172</sonar.issue.ignore.multicriteria.e13.ruleKey>
     <sonar.issue.ignore.multicriteria.e13.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e13.resourceKey>
-    <!-- The singleton of question 16 has one method, and it returns a constant. -->
+    <!-- The singleton has one method, and it returns a constant. -->
     <sonar.issue.ignore.multicriteria.e14.ruleKey>java:S3400</sonar.issue.ignore.multicriteria.e14.ruleKey>
     <sonar.issue.ignore.multicriteria.e14.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e14.resourceKey>
     <!-- PinningDemo has to run on Java 21, where main() needs its parameter. -->
@@ -77,10 +77,10 @@
     <!-- The calls whose result is ignored are the ones that throw an exception. -->
     <sonar.issue.ignore.multicriteria.e18.ruleKey>java:S2201</sonar.issue.ignore.multicriteria.e18.ruleKey>
     <sonar.issue.ignore.multicriteria.e18.resourceKey>**/Streams.java</sonar.issue.ignore.multicriteria.e18.resourceKey>
-    <!-- Question 35 compares toUnmodifiableList() with toList(). -->
+    <!-- The example compares toUnmodifiableList() with toList(). -->
     <sonar.issue.ignore.multicriteria.e19.ruleKey>java:S6204</sonar.issue.ignore.multicriteria.e19.ruleKey>
     <sonar.issue.ignore.multicriteria.e19.resourceKey>**/Streams.java</sonar.issue.ignore.multicriteria.e19.resourceKey>
-    <!-- Question 35 adds to an unmodifiable list to show the exception. -->
+    <!-- The example adds to an unmodifiable list to show the exception. -->
     <sonar.issue.ignore.multicriteria.e20.ruleKey>javabugs:S6322</sonar.issue.ignore.multicriteria.e20.ruleKey>
     <sonar.issue.ignore.multicriteria.e20.resourceKey>**/Streams.java</sonar.issue.ignore.multicriteria.e20.resourceKey>
   </properties>

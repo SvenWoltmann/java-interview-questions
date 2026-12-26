@@ -10,7 +10,7 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/** Questions 31 to 38: lambdas, streams, and Optional. */
+/** Lambdas, streams, and Optional. */
 public class Streams {
 
   static void main() {
@@ -22,7 +22,7 @@ public class Streams {
   }
 
   private static void lazy() {
-    IO.println("--- Question 33: lazy evaluation");
+    IO.println("--- lazy evaluation");
     Stream<String> stream =
         Stream.of("to", "be", "or")
             .filter(
@@ -40,7 +40,7 @@ public class Streams {
   }
 
   private static void flatMap() {
-    IO.println("--- Question 34: map() and flatMap()");
+    IO.println("--- map() and flatMap()");
     List<String> lines = List.of("to be", "or not");
 
     List<List<String>> nested = lines.stream().map(line -> List.of(line.split(" "))).toList();
@@ -51,7 +51,7 @@ public class Streams {
   }
 
   private static void toList() {
-    IO.println("--- Question 35: toList()");
+    IO.println("--- toList()");
     IO.println(Stream.of("to", null).toList());
     try {
       Stream.of("to", null).collect(Collectors.toUnmodifiableList());
@@ -66,7 +66,7 @@ public class Streams {
   }
 
   private static void grouping() {
-    IO.println("--- Question 36: groupingBy()");
+    IO.println("--- groupingBy()");
     List<String> words = List.of("to", "be", "or", "not", "to", "be");
     Map<Integer, List<String>> byLength = words.stream().collect(groupingBy(String::length));
     Map<String, Long> counts =
@@ -76,7 +76,7 @@ public class Streams {
   }
 
   private static void orElse() {
-    IO.println("--- Question 38: orElse() and orElseGet()");
+    IO.println("--- orElse() and orElseGet()");
     Optional<String> name = Optional.of("Duke");
     IO.println(name.orElse(loadDefault()));
     IO.println(name.orElseGet(() -> loadDefault()));

@@ -1,11 +1,13 @@
 package eu.happycoders.interview;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.InaccessibleObjectException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Questions 10 to 16: object-oriented programming. */
+/** Object-oriented programming. */
 public class ObjectOrientation {
 
   static void main() {
@@ -14,12 +16,14 @@ public class ObjectOrientation {
     changedKey();
     immutableRecord();
     beforeSuper();
-    IO.println("--- Question 16: singleton");
+    IO.println("--- singleton");
     IO.println(Configuration.INSTANCE.language());
+    nestedClasses();
+    reflection();
   }
 
   private static void overloading() {
-    IO.println("--- Question 10: overloading");
+    IO.println("--- overloading");
     Object value = "Java";
     print(value);
     print("Java");
@@ -54,12 +58,12 @@ public class ObjectOrientation {
   }
 
   private static void diamond() {
-    IO.println("--- Question 12: two default methods");
+    IO.println("--- two default methods");
     IO.println(new Copier().status());
   }
 
   private static void changedKey() {
-    IO.println("--- Question 14: changed key");
+    IO.println("--- changed key");
     List<String> key = new ArrayList<>(List.of("to", "be"));
     Map<List<String>, Integer> map = new HashMap<>();
     map.put(key, 1);
@@ -76,7 +80,7 @@ public class ObjectOrientation {
   }
 
   private static void immutableRecord() {
-    IO.println("--- Question 15: immutable record");
+    IO.println("--- immutable record");
     List<String> members = new ArrayList<>(List.of("Ada"));
     Team team = new Team("Core", members);
     members.add("Grace");
@@ -97,7 +101,7 @@ public class ObjectOrientation {
   }
 
   private static void beforeSuper() {
-    IO.println("--- Question 15: statements before super()");
+    IO.println("--- statements before super()");
     try {
       new Square(0);
     } catch (IllegalArgumentException e) {
@@ -110,6 +114,53 @@ public class ObjectOrientation {
 
     String language() {
       return "Java";
+    }
+  }
+
+  static class Order {
+    private final String customer;
+
+    Order(String customer) {
+      this.customer = customer;
+    }
+
+    class Item {
+      static Item parse(Order order, String product) {
+        return order.new Item(product);
+      }
+
+      final String product;
+
+      Item(String product) {
+        this.product = product;
+      }
+
+      String label() {
+        return product + " for " + customer;
+      }
+    }
+  }
+
+  private static void nestedClasses() {
+    IO.println("--- Static method in an inner class");
+    IO.println(Order.Item.parse(new Order("Ada"), "Book").label());
+  }
+
+  static class Account {
+    private int balance = 100;
+  }
+
+  private static void reflection() {
+    IO.println("--- Reflection and private fields");
+    try {
+      Field balance = Account.class.getDeclaredField("balance");
+      balance.setAccessible(true);
+      IO.println(balance.get(new Account()));
+
+      Field value = String.class.getDeclaredField("value");
+      value.setAccessible(true);
+    } catch (ReflectiveOperationException | InaccessibleObjectException e) {
+      IO.println(e.getClass().getSimpleName());
     }
   }
 }

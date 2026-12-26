@@ -11,8 +11,8 @@ There is one class per topic. Each has a `main()` method that prints the outputs
 
 | Class | Questions about |
 |---|---|
-| `Basics`, `SimpleMain` | parameters, `equals()`, the `Integer` cache, the string pool, `main()` |
-| `ObjectOrientation` | overloading, default methods, `hashCode()`, records, singletons |
+| `Basics`, `SimpleMain` | parameters, `equals()`, the `Integer` cache, the string pool, `main()`, character encoding |
+| `ObjectOrientation` | overloading, default methods, `hashCode()`, records, singletons, inner classes, reflection |
 | `GenericsAndExceptions` | type erasure, wildcards, `finally`, suppressed exceptions |
 | `CollectionQuestions` | `getLast()`, `TreeSet`, comparators, `ConcurrentModificationException`, views and copies |
 | `Streams` | lazy evaluation, `flatMap()`, `toList()`, `groupingBy()`, `Optional` |

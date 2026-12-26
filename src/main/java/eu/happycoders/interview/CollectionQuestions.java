@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
-/** Questions 22 to 30: collections. */
+/** Collections. */
 public class CollectionQuestions {
 
   static void main() {
@@ -22,14 +22,14 @@ public class CollectionQuestions {
   }
 
   private static void lastElement() {
-    IO.println("--- Question 22: last element");
+    IO.println("--- last element");
     List<String> words = List.of("to", "be", "or", "not");
     IO.println(words.get(words.size() - 1));
     IO.println(words.getLast());
   }
 
   private static void treeSet() {
-    IO.println("--- Question 26: HashSet and TreeSet");
+    IO.println("--- HashSet and TreeSet");
     List<BigDecimal> prices = List.of(new BigDecimal("1.0"), new BigDecimal("1.00"));
     Set<BigDecimal> hashSet = new HashSet<>(prices);
     Set<BigDecimal> treeSet = new TreeSet<>(prices);
@@ -38,7 +38,7 @@ public class CollectionQuestions {
   }
 
   private static void comparator() {
-    IO.println("--- Question 27: comparator");
+    IO.println("--- comparator");
     Comparator<Integer> wrong = (a, b) -> a - b;
     Comparator<Integer> right = Integer::compare;
     IO.println(wrong.compare(Integer.MIN_VALUE, 1));
@@ -46,7 +46,7 @@ public class CollectionQuestions {
   }
 
   private static void concurrentModification() {
-    IO.println("--- Question 28: ConcurrentModificationException");
+    IO.println("--- ConcurrentModificationException");
     List<String> words = new ArrayList<>(List.of("to", "be", "or"));
     try {
       for (String word : words) {
@@ -72,7 +72,7 @@ public class CollectionQuestions {
   }
 
   private static void viewAndCopy() {
-    IO.println("--- Question 29: view and copy");
+    IO.println("--- view and copy");
     List<String> words = new ArrayList<>(List.of("to", "be"));
     List<String> view = Collections.unmodifiableList(words);
     List<String> copy = List.copyOf(words);
