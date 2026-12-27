@@ -18,6 +18,7 @@ public class ObjectOrientation {
     beforeSuper();
     IO.println("--- singleton");
     IO.println(Configuration.INSTANCE.language());
+    IO.println(Settings.getInstance().language());
     nestedClasses();
     reflection();
   }
@@ -111,6 +112,20 @@ public class ObjectOrientation {
 
   enum Configuration {
     INSTANCE;
+
+    String language() {
+      return "Java";
+    }
+  }
+
+  static class Settings {
+    private static final Settings INSTANCE = new Settings();
+
+    private Settings() {}
+
+    static Settings getInstance() {
+      return INSTANCE;
+    }
 
     String language() {
       return "Java";
