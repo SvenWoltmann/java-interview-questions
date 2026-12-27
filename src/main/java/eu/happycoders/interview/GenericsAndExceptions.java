@@ -16,9 +16,17 @@ public class GenericsAndExceptions {
 
   private static void erasure() {
     IO.println("--- type erasure");
-    List<String> words = new ArrayList<>();
-    List<Integer> numbers = new ArrayList<>();
-    IO.println(words.getClass() == numbers.getClass());
+    ArrayList<String> names = new ArrayList<>();
+    names.add("Ada");
+    String name = names.get(0); // in the bytecode: (String) names.get(0)
+    IO.println(name);
+
+    ArrayList<Integer> numbers = new ArrayList<>();
+    IO.println(names.getClass());
+    IO.println(numbers.getClass());
+
+    Object object = names;
+    IO.println(object instanceof List<?>);
 
     Object[] array = new String[1];
     try {
