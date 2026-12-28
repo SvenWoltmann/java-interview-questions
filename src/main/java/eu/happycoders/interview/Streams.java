@@ -19,6 +19,7 @@ public class Streams {
     countInLambda();
     lazy();
     flatMap();
+    flatMapOptional();
     toList();
     grouping();
     orElse();
@@ -84,6 +85,23 @@ public class Streams {
 
     IO.println(nested);
     IO.println(flat);
+  }
+
+  private static void flatMapOptional() {
+    IO.println("--- flatMap() of Optional");
+    Optional<String> input = Optional.of("42");
+    Optional<Optional<Integer>> nested = input.map(text -> parse(text));
+    Optional<Integer> flat = input.flatMap(text -> parse(text));
+    IO.println(nested);
+    IO.println(flat);
+  }
+
+  static Optional<Integer> parse(String text) {
+    try {
+      return Optional.of(Integer.parseInt(text));
+    } catch (NumberFormatException _) {
+      return Optional.empty();
+    }
   }
 
   private static void toList() {
