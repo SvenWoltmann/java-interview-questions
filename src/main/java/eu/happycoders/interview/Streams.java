@@ -77,10 +77,7 @@ public class Streams {
 
   private static void flatMap() {
     IO.println("--- map() and flatMap()");
-    List<String> lines =
-        List.of(
-            "to be or not to be that is the question",
-            "whether 'tis nobler in the mind to suffer");
+    List<String> lines = List.of("to be or not to be", "that is the question");
 
     List<List<String>> nested = lines.stream().map(line -> List.of(line.split(" "))).toList();
     List<String> flat = lines.stream().flatMap(line -> Stream.of(line.split(" "))).toList();
