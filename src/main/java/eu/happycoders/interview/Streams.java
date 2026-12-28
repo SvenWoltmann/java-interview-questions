@@ -35,6 +35,18 @@ public class Streams {
     Converter parser = Integer::parseInt;
     IO.println(length.convert("42"));
     IO.println(parser.convert("42"));
+
+    List<String> texts = List.of("7", "42");
+    IO.println(sum(texts, text -> text.length()));
+    IO.println(sum(texts, Integer::parseInt));
+  }
+
+  static int sum(List<String> texts, Converter converter) {
+    int sum = 0;
+    for (String text : texts) {
+      sum += converter.convert(text);
+    }
+    return sum;
   }
 
   private static void countInLambda() {
