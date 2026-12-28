@@ -1,16 +1,22 @@
 package eu.happycoders.interview;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
 /** Generics and exceptions. */
 public class GenericsAndExceptions {
 
-  static void main() {
+  static void main() throws IOException {
     erasure();
     wildcards();
     IO.println("--- return in finally");
     IO.println(value());
+    copyFile();
     suppressed();
   }
 
@@ -67,6 +73,24 @@ public class GenericsAndExceptions {
     @Override
     public void close() {
       throw new IllegalStateException("close failed");
+    }
+  }
+
+  private static void copyFile() throws IOException {
+    IO.println("--- try-with-resources");
+    Path source = Files.createTempFile("source", ".txt");
+    Path target = Files.createTempFile("target", ".txt");
+    Files.writeString(source, "Hello");
+    copy(source, target);
+    IO.println(Files.readString(target));
+    Files.delete(source);
+    Files.delete(target);
+  }
+
+  static void copy(Path source, Path target) throws IOException {
+    try (BufferedReader reader = Files.newBufferedReader(source);
+        BufferedWriter writer = Files.newBufferedWriter(target)) {
+      reader.transferTo(writer);
     }
   }
 
