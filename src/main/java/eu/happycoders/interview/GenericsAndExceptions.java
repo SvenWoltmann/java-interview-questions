@@ -44,10 +44,10 @@ public class GenericsAndExceptions {
 
   private static void wildcards() {
     IO.println("--- wildcards");
-    List<Integer> source = List.of(1, 2, 3);
-    List<Number> target = new ArrayList<>();
-    copy(source, target);
-    IO.println(target);
+    List<Integer> integers = List.of(1, 2, 3);
+    List<Number> numbers = new ArrayList<>();
+    copy(integers, numbers);
+    IO.println(numbers);
   }
 
   @SuppressWarnings("finally")
