@@ -2,7 +2,9 @@ package eu.happycoders.interview;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.InaccessibleObjectException;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +15,8 @@ public class ObjectOrientation {
   static void main() {
     overloading();
     diamond();
+    composition();
+    missingHashCode();
     changedKey();
     immutableRecord();
     beforeSuper();
@@ -61,6 +65,47 @@ public class ObjectOrientation {
   private static void diamond() {
     IO.println("--- two default methods");
     IO.println(new Copier().status());
+  }
+
+  static class TextStack {
+    private final Deque<String> elements = new ArrayDeque<>();
+
+    void push(String element) {
+      elements.push(element);
+    }
+
+    String pop() {
+      return elements.pop();
+    }
+  }
+
+  private static void composition() {
+    IO.println("--- composition");
+    TextStack stack = new TextStack();
+    stack.push("to");
+    stack.push("be");
+    IO.println(stack.pop());
+  }
+
+  static class City {
+    private final String name;
+
+    City(String name) {
+      this.name = name;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+      return other instanceof City city && name.equals(city.name);
+    }
+  }
+
+  private static void missingHashCode() {
+    IO.println("--- equals() without hashCode()");
+    Map<City, String> countries = new HashMap<>();
+    countries.put(new City("Berlin"), "Germany");
+    IO.println(new City("Berlin").equals(new City("Berlin")));
+    IO.println(countries.get(new City("Berlin")));
   }
 
   private static void changedKey() {
@@ -156,7 +201,20 @@ public class ObjectOrientation {
     }
   }
 
+  static class Car {
+    class Engine {}
+
+    static class Plate {}
+  }
+
   private static void nestedClasses() {
+    IO.println("--- inner class and static nested class");
+    Car car = new Car();
+    Car.Engine engine = car.new Engine();
+    Car.Plate plate = new Car.Plate();
+    IO.println(engine.getClass().getSimpleName());
+    IO.println(plate.getClass().getSimpleName());
+
     IO.println("--- Static method in an inner class");
     IO.println(Order.Item.parse(new Order("Ada"), "Book").label());
   }

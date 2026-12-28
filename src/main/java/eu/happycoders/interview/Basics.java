@@ -19,6 +19,7 @@ public class Basics {
     equality();
     integerCache();
     stringPool();
+    concatenation();
     charset();
   }
 
@@ -67,6 +68,24 @@ public class Basics {
     IO.println(a == b);
     IO.println(a == c);
     IO.println(a == c.intern());
+  }
+
+  private static void concatenation() {
+    IO.println("--- concatenation in a loop");
+    List<String> words = List.of("to", "be", "or", "not");
+
+    String slow = "";
+    for (String word : words) {
+      slow += word + " ";
+    }
+
+    StringBuilder builder = new StringBuilder();
+    for (String word : words) {
+      builder.append(word).append(" ");
+    }
+    String fast = builder.toString();
+
+    IO.println(slow.equals(fast));
   }
 
   private static void charset() throws IOException {

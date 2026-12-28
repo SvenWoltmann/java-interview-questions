@@ -4,16 +4,25 @@ import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 
 /** Concurrency. */
 public class ConcurrencyBasics {
 
-  static void main() throws InterruptedException {
+  static void main() throws InterruptedException, ExecutionException {
     startAndRun();
     raceCondition();
+    stopFlag();
+    tryLock();
     waitLoop();
+    executorService();
     completableFuture();
     virtualThreads();
     scopedValue();
@@ -51,6 +60,72 @@ public class ConcurrencyBasics {
     IO.println("atomic: " + counter.atomic.get());
   }
 
+  static class Worker implements Runnable {
+    private volatile boolean stopped;
+
+    void stop() {
+      stopped = true;
+    }
+
+    @Override
+    public void run() {
+      while (!stopped) {
+        // work
+      }
+    }
+  }
+
+  private static void stopFlag() throws InterruptedException {
+    IO.println("--- volatile stop flag");
+    Worker worker = new Worker();
+    Thread thread = Thread.ofPlatform().start(worker);
+    Thread.sleep(100);
+    worker.stop();
+    thread.join();
+    IO.println("stopped");
+  }
+
+  static class Account {
+    private final Lock lock = new ReentrantLock();
+    private int balance;
+
+    boolean deposit(int amount) throws InterruptedException {
+      if (!lock.tryLock(1, TimeUnit.SECONDS)) {
+        return false;
+      }
+      try {
+        balance += amount;
+        return true;
+      } finally {
+        lock.unlock();
+      }
+    }
+  }
+
+  private static void tryLock() throws InterruptedException {
+    IO.println("--- tryLock() with a timeout");
+    Account account = new Account();
+    IO.println(account.deposit(100));
+
+    account.lock.lock();
+    try {
+      Thread thread =
+          Thread.ofPlatform()
+              .start(
+                  () -> {
+                    try {
+                      IO.println(account.deposit(100));
+                    } catch (InterruptedException _) {
+                      Thread.currentThread().interrupt();
+                    }
+                  });
+      thread.join();
+    } finally {
+      account.lock.unlock();
+    }
+    IO.println(account.balance);
+  }
+
   static class Mailbox {
     private final Queue<String> messages = new ArrayDeque<>();
 
@@ -72,6 +147,15 @@ public class ConcurrencyBasics {
     Mailbox mailbox = new Mailbox();
     Thread.ofVirtual().start(() -> mailbox.put("Hello"));
     IO.println(mailbox.take());
+  }
+
+  private static void executorService() throws InterruptedException, ExecutionException {
+    IO.println("--- ExecutorService");
+    try (ExecutorService executor = Executors.newFixedThreadPool(2)) {
+      Future<Integer> first = executor.submit(() -> "to be".length());
+      Future<Integer> second = executor.submit(() -> "or not".length());
+      IO.println(first.get() + second.get());
+    }
   }
 
   private static void completableFuture() {

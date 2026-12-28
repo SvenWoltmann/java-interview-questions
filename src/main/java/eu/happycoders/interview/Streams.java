@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -14,11 +15,34 @@ import java.util.stream.Stream;
 public class Streams {
 
   static void main() {
+    functionalInterface();
+    countInLambda();
     lazy();
     flatMap();
     toList();
     grouping();
     orElse();
+  }
+
+  @FunctionalInterface
+  interface Converter {
+    int convert(String text);
+  }
+
+  private static void functionalInterface() {
+    IO.println("--- functional interface");
+    Converter length = text -> text.length();
+    Converter parser = Integer::parseInt;
+    IO.println(length.convert("42"));
+    IO.println(parser.convert("42"));
+  }
+
+  private static void countInLambda() {
+    IO.println("--- counting in a lambda");
+    List<String> words = List.of("to", "be", "or");
+    AtomicInteger counter = new AtomicInteger();
+    words.forEach(word -> counter.incrementAndGet());
+    IO.println(counter.get());
   }
 
   private static void lazy() {

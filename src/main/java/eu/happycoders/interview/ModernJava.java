@@ -20,7 +20,19 @@ public class ModernJava {
     };
   }
 
+  record Point(int x, int y) {}
+
+  private static void records() {
+    IO.println("--- record");
+    Point point = new Point(3, 4);
+    IO.println(point.x());
+    IO.println(point);
+    IO.println(point.equals(new Point(3, 4)));
+  }
+
   static void main() {
+    records();
+
     IO.println("--- pattern matching");
     IO.println(describe(new Card("1234")));
     IO.println(describe(new Invoice("Ada", 60)));
