@@ -46,8 +46,27 @@ public class CollectionQuestions {
     IO.println(treeSet.size());
   }
 
+  record Book(String title, int year) implements Comparable<Book> {
+    @Override
+    public int compareTo(Book other) {
+      return title.compareTo(other.title);
+    }
+  }
+
   private static void comparator() {
-    IO.println("--- comparator");
+    IO.println("--- Comparable and Comparator");
+    List<Book> books = new ArrayList<>();
+    books.add(new Book("Hamlet", 1603));
+    books.add(new Book("Faust", 1808));
+
+    Collections.sort(books);
+    IO.println(books);
+
+    Comparator<Book> byYear = Comparator.comparingInt(Book::year);
+    books.sort(byYear);
+    IO.println(books);
+
+    IO.println("--- comparator with subtraction");
     Comparator<Integer> wrong = (a, b) -> a - b;
     Comparator<Integer> right = Integer::compare;
     IO.println(wrong.compare(Integer.MIN_VALUE, 1));
