@@ -5,8 +5,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.ConcurrentModificationException;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -15,6 +17,7 @@ public class CollectionQuestions {
 
   static void main() {
     lastElement();
+    preallocatedMap();
     treeSet();
     comparator();
     concurrentModification();
@@ -26,6 +29,12 @@ public class CollectionQuestions {
     List<String> words = List.of("to", "be", "or", "not");
     IO.println(words.get(words.size() - 1));
     IO.println(words.getLast());
+  }
+
+  private static void preallocatedMap() {
+    IO.println("--- HashMap for a given number of entries");
+    Map<String, Integer> map = HashMap.newHashMap(100);
+    IO.println(map.size());
   }
 
   private static void treeSet() {
