@@ -9,6 +9,8 @@ import java.util.Optional;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
+import java.util.stream.Gatherers;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 /** Lambdas, streams, and Optional. */
@@ -22,6 +24,7 @@ public class Streams {
     flatMapOptional();
     toList();
     grouping();
+    mapConcurrent();
     orElse();
   }
 
@@ -127,6 +130,27 @@ public class Streams {
         words.stream().collect(groupingBy(word -> word, TreeMap::new, counting()));
     IO.println(byLength);
     IO.println(counts);
+  }
+
+  private static void mapConcurrent() {
+    IO.println("--- mapConcurrent()");
+    List<Integer> userIds = IntStream.rangeClosed(1, 100).boxed().toList();
+    long start = System.nanoTime();
+    List<String> users =
+        userIds.stream().gather(Gatherers.mapConcurrent(50, id -> loadUser(id))).toList();
+    long millis = (System.nanoTime() - start) / 1_000_000;
+    IO.println(users.size() + " users, first: " + users.getFirst() + ", last: " + users.getLast());
+    IO.println("Took " + millis + " ms instead of about 10,000 ms");
+  }
+
+  /** Stands in for a database query that takes 100 milliseconds. */
+  static String loadUser(int id) {
+    try {
+      Thread.sleep(100);
+    } catch (InterruptedException _) {
+      Thread.currentThread().interrupt();
+    }
+    return "user " + id;
   }
 
   private static void orElse() {

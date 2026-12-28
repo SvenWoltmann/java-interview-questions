@@ -15,7 +15,7 @@ There is one class per topic. Each has a `main()` method that prints the outputs
 | `ObjectOrientation` | overloading, default methods, composition, `hashCode()`, records, singletons, inner classes, reflection |
 | `GenericsAndExceptions` | type erasure, wildcards, `finally`, suppressed exceptions |
 | `CollectionQuestions` | `getLast()`, `TreeSet`, comparators, `ConcurrentModificationException`, views and copies |
-| `Streams` | functional interfaces, counting in a lambda, lazy evaluation, `flatMap()`, `toList()`, `groupingBy()`, `Optional` |
+| `Streams` | functional interfaces, counting in a lambda, lazy evaluation, `flatMap()`, `toList()`, `groupingBy()`, `mapConcurrent()`, `Optional` |
 | `ConcurrencyBasics` | `start()`, race conditions, `volatile`, `tryLock()`, `wait()`, `ExecutorService`, `CompletableFuture`, virtual threads, scoped values |
 | `PinningDemo` | `synchronized` in virtual threads, before and after JEP 491 |
 | `ModernJava` | sealed interfaces, records, pattern matching |
