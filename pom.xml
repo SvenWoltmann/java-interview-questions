@@ -22,7 +22,7 @@
     <sonar.coverage.exclusions>**/*.java</sonar.coverage.exclusions>
 
     <!-- Several examples show on purpose what a rule warns about. -->
-    <sonar.issue.ignore.multicriteria>e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20,e21,e22,e23,e24</sonar.issue.ignore.multicriteria>
+    <sonar.issue.ignore.multicriteria>e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20,e21,e22,e23,e24,e25,e26,e27,e28,e29,e30,e31,e32</sonar.issue.ignore.multicriteria>
     <!-- The examples print their results; IO.println() is the program's output, not logging. -->
     <sonar.issue.ignore.multicriteria.e1.ruleKey>java:S106</sonar.issue.ignore.multicriteria.e1.ruleKey>
     <sonar.issue.ignore.multicriteria.e1.resourceKey>**/*.java</sonar.issue.ignore.multicriteria.e1.resourceKey>
@@ -95,6 +95,30 @@
     <!-- The reflection example reads the field of an object, so balance must not be static. -->
     <sonar.issue.ignore.multicriteria.e24.ruleKey>java:S1170</sonar.issue.ignore.multicriteria.e24.ruleKey>
     <sonar.issue.ignore.multicriteria.e24.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e24.resourceKey>
+    <!-- The class City lacks hashCode() on purpose: the example shows what goes wrong without it. -->
+    <sonar.issue.ignore.multicriteria.e25.ruleKey>java:S1206</sonar.issue.ignore.multicriteria.e25.ruleKey>
+    <sonar.issue.ignore.multicriteria.e25.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e25.resourceKey>
+    <!-- The example compares two City objects with the same name, created by the same expression. -->
+    <sonar.issue.ignore.multicriteria.e26.ruleKey>java:S1764</sonar.issue.ignore.multicriteria.e26.ruleKey>
+    <sonar.issue.ignore.multicriteria.e26.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e26.resourceKey>
+    <!-- Engine and Plate are empty because the example is only about how to create their objects. -->
+    <sonar.issue.ignore.multicriteria.e27.ruleKey>java:S2094</sonar.issue.ignore.multicriteria.e27.ruleKey>
+    <sonar.issue.ignore.multicriteria.e27.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e27.resourceKey>
+    <!-- The example creates objects of both nested classes and prints their class names. -->
+    <sonar.issue.ignore.multicriteria.e28.ruleKey>java:S2133</sonar.issue.ignore.multicriteria.e28.ruleKey>
+    <sonar.issue.ignore.multicriteria.e28.resourceKey>**/ObjectOrientation.java</sonar.issue.ignore.multicriteria.e28.resourceKey>
+    <!-- createTempFile() makes the files accessible only to their owner on Linux and macOS. -->
+    <sonar.issue.ignore.multicriteria.e29.ruleKey>java:S5443</sonar.issue.ignore.multicriteria.e29.ruleKey>
+    <sonar.issue.ignore.multicriteria.e29.resourceKey>**/GenericsAndExceptions.java</sonar.issue.ignore.multicriteria.e29.resourceKey>
+    <!-- The example compares += in a loop with a StringBuilder. -->
+    <sonar.issue.ignore.multicriteria.e30.ruleKey>java:S1643</sonar.issue.ignore.multicriteria.e30.ruleKey>
+    <sonar.issue.ignore.multicriteria.e30.resourceKey>**/Basics.java</sonar.issue.ignore.multicriteria.e30.resourceKey>
+    <!-- The examples show lambda expressions next to method references. -->
+    <sonar.issue.ignore.multicriteria.e31.ruleKey>java:S1612</sonar.issue.ignore.multicriteria.e31.ruleKey>
+    <sonar.issue.ignore.multicriteria.e31.resourceKey>**/Streams.java</sonar.issue.ignore.multicriteria.e31.resourceKey>
+    <!-- A lambda expression shows more clearly than a method reference what the task does. -->
+    <sonar.issue.ignore.multicriteria.e32.ruleKey>java:S1612</sonar.issue.ignore.multicriteria.e32.ruleKey>
+    <sonar.issue.ignore.multicriteria.e32.resourceKey>**/ConcurrencyBasics.java</sonar.issue.ignore.multicriteria.e32.resourceKey>
   </properties>
 
   <build>
