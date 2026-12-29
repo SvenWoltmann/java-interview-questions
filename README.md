@@ -5,7 +5,9 @@
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=SvenWoltmann_java-interview-questions&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=SvenWoltmann_java-interview-questions)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=SvenWoltmann_java-interview-questions&metric=security_rating)](https://sonarcloud.io/dashboard?id=SvenWoltmann_java-interview-questions)
 
-The examples from the article [Java Interview Questions: Welche Antworten veraltet sind](https://www.happycoders.eu/de/java/java-interview-questions/) on HappyCoders.eu.
+The examples from the article [65 Java Interview Questions – and Which Answers Are Outdated](https://www.happycoders.eu/java/java-interview-questions/) on HappyCoders.eu.
+
+_(Hier geht's zum deutschen Artikel &rarr; [Java Interview Questions](https://www.happycoders.eu/de/java/java-interview-questions/))_
 
 There is one class per topic. Each has a `main()` method that prints the outputs shown in the article:
 
